@@ -1,5 +1,7 @@
 # Building a multidevice workout app
 
+@Available(Xcode, introduced: "15.0")
+
 Mirror a workout from a watchOS app to its companion iOS app, and perform bidirectional communication between them.
 
 ## Overview
