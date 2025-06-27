@@ -47,7 +47,8 @@ class WorkoutManager: NSObject, ObservableObject {
         HKQuantityType(.distanceCycling),
         HKQuantityType(.dietaryWater),
         HKQuantityType.workoutType(),
-        HKObjectType.activitySummaryType()
+        HKObjectType.activitySummaryType(),
+        HKCharacteristicType(.activityMoveMode)
     ]
     let healthStore = HKHealthStore()
     var session: HKWorkoutSession?
