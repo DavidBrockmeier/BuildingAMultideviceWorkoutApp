@@ -10,7 +10,7 @@ import SwiftUI
 import HealthKit
 
 struct ControlsView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
+    @Environment(WorkoutManager.self) private var workoutManager
     
     var body: some View {
         VStack {

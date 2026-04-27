@@ -10,7 +10,7 @@ import SwiftUI
 import HealthKit
 
 struct MirroringWorkoutView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
+    @Environment(WorkoutManager.self) private var workoutManager
 
     var body: some View {
         NavigationStack {
@@ -27,8 +27,8 @@ struct MirroringWorkoutView: View {
                     }
                 }
             }
-            .navigationBarTitle("Mirroring Workout")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Mirroring Workout")
+            .toolbarTitleDisplayMode(.inline)
         }
     }
 }

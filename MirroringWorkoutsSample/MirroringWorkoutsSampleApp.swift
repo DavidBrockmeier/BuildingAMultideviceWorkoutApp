@@ -9,13 +9,13 @@ import SwiftUI
 
 @main
 struct MirroringWorkoutsSampleApp: App {
-    private let workoutManager = WorkoutManager.shared
+    @State private var workoutManager = WorkoutManager.shared
 
     var body: some Scene {
         WindowGroup {
             if UIDevice.current.userInterfaceIdiom == .phone {
                 StartView()
-                    .environmentObject(workoutManager)
+                    .environment(workoutManager)
             } else {
                 WorkoutListView()
             }

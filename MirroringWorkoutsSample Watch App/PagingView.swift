@@ -8,8 +8,8 @@ A SwiftUI view that shows the workout metric and controls as two pages.
 import SwiftUI
 
 struct PagingView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
-    @Environment(\.isLuminanceReduced) var isLuminanceReduced
+    @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     @State private var selection: Tab = .metrics
     @State private var isSheetActive = false
 
@@ -24,7 +24,7 @@ struct PagingView: View {
         }
         .navigationTitle("Cycling")
         .navigationBarBackButtonHidden(true)
-        .tabViewStyle(PageTabViewStyle(indexDisplayMode: isLuminanceReduced ? .never : .automatic))
+        .tabViewStyle(.page(indexDisplayMode: isLuminanceReduced ? .never : .automatic))
         .onChange(of: isLuminanceReduced) {
             displayMetricsView()
         }

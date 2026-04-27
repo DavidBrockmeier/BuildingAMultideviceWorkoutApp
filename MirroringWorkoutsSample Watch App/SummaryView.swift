@@ -10,8 +10,8 @@ import HealthKit
 import SwiftUI
 
 struct SummaryView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
-    @Environment(\.dismiss) var dismiss
+    @Environment(WorkoutManager.self) private var workoutManager
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         if let workout = workoutManager.workout {
@@ -20,10 +20,10 @@ struct SummaryView: View {
                     .scenePadding()
             }
             .navigationTitle("Summary")
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbarTitleDisplayMode(.inline)
         } else {
             ProgressView("Saving Workout")
-                .navigationBarHidden(true)
+                .toolbar(.hidden, for: .navigationBar)
         }
     }
     

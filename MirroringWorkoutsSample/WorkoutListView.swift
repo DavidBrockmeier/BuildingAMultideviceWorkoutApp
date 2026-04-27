@@ -20,13 +20,6 @@ struct WorkoutListView: View {
     @State private var triggerAuthorization = false
     
     private let workoutManager = WorkoutManager.shared
-    
-    private var shortTimeFormatter: DateFormatter {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .medium
-        return formatter
-    }
 
     var body: some View {
         listViewOrEmpty()
@@ -40,7 +33,7 @@ struct WorkoutListView: View {
             switch result {
             case .success:
                 Logger.shared.log("Successfully requested authorization.")
-                Task {
+                Task { @MainActor in
                     workoutList = await workoutManager.fetchTodaysWorkouts(workoutType: .cycling)
                 }
             case .failure(let error):
@@ -66,13 +59,13 @@ struct WorkoutListView: View {
                 List(workoutList, id: \.self, selection: $selectedWorkout) { workout in
                     if UIDevice.current.userInterfaceIdiom == .phone {
                         HStack {
-                            Text(shortTimeFormatter.string(from: workout.startDate))
+                            Text(workout.startDate.formatted(date: .abbreviated, time: .shortened))
                             Spacer()
                             Image(systemName: "chevron.right").font(.system(.footnote).weight(.semibold))
                         }
 
                     } else {
-                        Text(shortTimeFormatter.string(from: workout.startDate))
+                        Text(workout.startDate.formatted(date: .abbreviated, time: .shortened))
                     }
                 }
                 .navigationTitle("Cycling Workouts")

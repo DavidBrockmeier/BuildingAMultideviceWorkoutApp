@@ -11,7 +11,7 @@ import HealthKitUI
 import HealthKit
 
 struct StartView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
+    @Environment(WorkoutManager.self) private var workoutManager
     @State private var isFullScreenCoverActive = false
     @State private var didStartWorkout = false
     @State private var triggerAuthorization = false
@@ -58,8 +58,8 @@ struct StartView: View {
            .navigationDestination(isPresented: $didStartWorkout) {
                MirroringWorkoutView()
            }
-           .navigationBarTitle("Mirroring Workout")
-           .navigationBarTitleDisplayMode(.inline)
+           .navigationTitle("Mirroring Workout")
+           .toolbarTitleDisplayMode(.inline)
            .toolbar {
                ToolbarItem(placement: .automatic) {
                    Button {

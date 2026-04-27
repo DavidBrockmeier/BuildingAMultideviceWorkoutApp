@@ -19,12 +19,12 @@ struct ActivityRingsView: WKInterfaceObjectRepresentable {
         components.calendar = calendar
 
         let predicate = HKQuery.predicateForActivitySummary(with: components)
-        let query = HKActivitySummaryQuery(predicate: predicate) { query, summaries, error in
-            DispatchQueue.main.async {
-                activityRingsObject.setActivitySummary(summaries?.first, animated: true)
+        let descriptor = HKActivitySummaryQueryDescriptor(predicate: predicate)
+        Task {
+            if let summaries = try? await descriptor.result(for: healthStore) {
+                activityRingsObject.setActivitySummary(summaries.first, animated: true)
             }
         }
-        healthStore.execute(query)
         return activityRingsObject
     }
 

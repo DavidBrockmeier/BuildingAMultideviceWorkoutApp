@@ -9,7 +9,7 @@ import SwiftUI
 import HealthKit
 
 struct MetricsView: View {
-    @EnvironmentObject var workoutManager: WorkoutManager
+    @Environment(WorkoutManager.self) private var workoutManager
     
     var body: some View {
         TimelineView(MetricsTimelineSchedule(from: workoutManager.session?.startDate ?? Date(),

@@ -9,29 +9,24 @@ import Foundation
 import os
 import HealthKit
 
+@Observable
 @MainActor
-class WorkoutManager: NSObject, ObservableObject {
+class WorkoutManager: NSObject {
     struct SessionSateChange {
         let newState: HKWorkoutSessionState
         let date: Date
     }
-    /**
-     The workout session live states that the UI observes.
-     */
-    @Published var sessionState: HKWorkoutSessionState = .notStarted
-    @Published var heartRate: Double = 0
-    @Published var activeEnergy: Double = 0
-    @Published var speed: Double = 0
-    @Published var power: Double = 0
-    @Published var cadence: Double = 0
-    @Published var distance: Double = 0
-    @Published var water: Double = 0
-    @Published var elapsedTimeInterval: TimeInterval = 0
-    /**
-     SummaryView (watchOS) changes from Saving Workout to the metric summary view when
-     a workout changes from nil to a valid value.
-     */
-    @Published var workout: HKWorkout?
+
+    var sessionState: HKWorkoutSessionState = .notStarted
+    var heartRate: Double = 0
+    var activeEnergy: Double = 0
+    var speed: Double = 0
+    var power: Double = 0
+    var cadence: Double = 0
+    var distance: Double = 0
+    var water: Double = 0
+    var elapsedTimeInterval: TimeInterval = 0
+    var workout: HKWorkout?
     /**
      HealthKit data types to share and read.
      */

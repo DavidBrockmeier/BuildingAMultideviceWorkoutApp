@@ -10,12 +10,12 @@ import SwiftUI
 @main
 struct MirroringWorkoutsSampleWatchApp: App {
     @WKApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    private let workoutManager = WorkoutManager.shared
+    @State private var workoutManager = WorkoutManager.shared
 
-    @SceneBuilder var body: some Scene {
+    var body: some Scene {
         WindowGroup {
             PagingView()
-                .environmentObject(workoutManager)
+                .environment(workoutManager)
         }
     }
 }
